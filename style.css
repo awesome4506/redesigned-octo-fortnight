@@ -1,0 +1,559 @@
+/* IBM Trivia Game Styles */
+
+:root {
+    --ibm-blue: #0f62fe;
+    --ibm-blue-dark: #0043ce;
+    --ibm-blue-light: #4589ff;
+    --cool-gray: #697077;
+    --light-gray: #f4f4f4;
+    --white: #ffffff;
+    --success: #24a148;
+    --error: #da1e28;
+    --warning: #f1c21b;
+    --text-primary: #161616;
+    --text-secondary: #525252;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f62fe 0%, #0043ce 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+}
+
+.screen {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Welcome Screen */
+.logo-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.ibm-logo {
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--ibm-blue);
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-section h2 {
+    font-size: 28px;
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.welcome-info {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    padding: 20px;
+    background: var(--light-gray);
+    border-radius: 12px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-icon {
+    font-size: 32px;
+}
+
+.info-item span:last-child {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+#player-name {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border: 2px solid var(--light-gray);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+}
+
+#player-name:focus {
+    outline: none;
+    border-color: var(--ibm-blue);
+}
+
+.btn {
+    width: 100%;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 12px;
+}
+
+.btn-primary {
+    background: var(--ibm-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--ibm-blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 98, 254, 0.4);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--ibm-blue);
+    border: 2px solid var(--ibm-blue);
+}
+
+.btn-secondary:hover {
+    background: var(--light-gray);
+}
+
+.btn-tertiary {
+    background: var(--cool-gray);
+    color: var(--white);
+}
+
+.btn-tertiary:hover {
+    background: var(--text-secondary);
+}
+
+/* Quiz Screen */
+.quiz-header {
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--light-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--ibm-blue);
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+#score-display {
+    font-weight: 600;
+    color: var(--ibm-blue);
+    font-size: 16px;
+}
+
+.timer-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-circle-bg {
+    fill: none;
+    stroke: var(--light-gray);
+    stroke-width: 8;
+}
+
+.timer-circle {
+    fill: none;
+    stroke: var(--ibm-blue);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.1s linear, stroke 0.3s;
+}
+
+.timer-circle.warning {
+    stroke: var(--warning);
+}
+
+.timer-circle.danger {
+    stroke: var(--error);
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ibm-blue);
+}
+
+.question-container {
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.options-container {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    padding: 16px 20px;
+    background: var(--light-gray);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+    text-align: left;
+}
+
+.option:hover {
+    background: #e8e8e8;
+    border-color: var(--ibm-blue);
+}
+
+.option.selected {
+    background: var(--ibm-blue-light);
+    color: var(--white);
+    border-color: var(--ibm-blue);
+}
+
+.option.correct {
+    background: var(--success);
+    color: var(--white);
+    border-color: var(--success);
+}
+
+.option.incorrect {
+    background: var(--error);
+    color: var(--white);
+    border-color: var(--error);
+}
+
+.option.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.feedback {
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 500;
+    display: none;
+    animation: slideIn 0.3s ease;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback.correct {
+    background: #d4f4dd;
+    color: #0e6027;
+    border-left: 4px solid var(--success);
+}
+
+.feedback.incorrect {
+    background: #ffd7d9;
+    color: #750e13;
+    border-left: 4px solid var(--error);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Results Screen */
+.results-content {
+    text-align: center;
+}
+
+.results-content h2 {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+}
+
+.final-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--ibm-blue-light), var(--ibm-blue));
+    border-radius: 12px;
+    color: var(--white);
+}
+
+.score-label {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.score-value {
+    font-size: 64px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.score-max {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.results-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--light-gray);
+    border-radius: 12px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ibm-blue);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.performance-message {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.results-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Leaderboard Screen */
+#leaderboard-screen h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+}
+
+.leaderboard-list {
+    margin-bottom: 30px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--light-gray);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: transform 0.2s;
+}
+
+.leaderboard-item:hover {
+    transform: translateX(4px);
+}
+
+.leaderboard-item.top-1 {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    font-weight: 600;
+}
+
+.leaderboard-item.top-2 {
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+    font-weight: 600;
+}
+
+.leaderboard-item.top-3 {
+    background: linear-gradient(135deg, #cd7f32, #e8a87c);
+    font-weight: 600;
+}
+
+.leaderboard-rank {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 40px;
+}
+
+.leaderboard-name {
+    flex: 1;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.leaderboard-score {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ibm-blue);
+}
+
+.leaderboard-empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .screen {
+        padding: 24px;
+    }
+
+    .ibm-logo {
+        font-size: 56px;
+        letter-spacing: 6px;
+    }
+
+    .logo-section h2 {
+        font-size: 24px;
+    }
+
+    .welcome-info {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .score-value {
+        font-size: 48px;
+    }
+
+    .results-stats {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .screen {
+        padding: 20px;
+    }
+
+    .ibm-logo {
+        font-size: 48px;
+        letter-spacing: 4px;
+    }
+
+    .logo-section h2 {
+        font-size: 20px;
+    }
+
+    .question-text {
+        font-size: 16px;
+    }
+
+    .option {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Made with Bob */

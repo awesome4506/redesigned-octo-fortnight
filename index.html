@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your knowledge about IBM's history, innovations, and technology">
+    <title>IBM Trivia Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="logo-section">
+                <h1 class="ibm-logo">IBM</h1>
+                <h2>Trivia Challenge</h2>
+            </div>
+            <p class="subtitle">Test your knowledge about IBM's history, innovations, and technology</p>
+            <div class="welcome-info">
+                <div class="info-item">
+                    <span class="info-icon">📝</span>
+                    <span>15 Questions</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">⏱️</span>
+                    <span>20 seconds per question</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🏆</span>
+                    <span>Earn up to 1500 points</span>
+                </div>
+            </div>
+            <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+            <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+            <button id="leaderboard-btn" class="btn btn-secondary">View Leaderboard</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="quiz-info">
+                    <span id="question-counter">Question 1 of 15</span>
+                    <span id="score-display">Score: 0</span>
+                </div>
+                <div class="timer-container">
+                    <svg class="timer-svg" viewBox="0 0 100 100">
+                        <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+                        <circle id="timer-circle" class="timer-circle" cx="50" cy="50" r="45"></circle>
+                    </svg>
+                    <span id="timer-text" class="timer-text">20</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h3 id="question-text" class="question-text"></h3>
+                <div id="options-container" class="options-container"></div>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2>Quiz Complete!</h2>
+                <div class="final-score">
+                    <span class="score-label">Your Score</span>
+                    <span id="final-score" class="score-value">0</span>
+                    <span class="score-max">out of 1500</span>
+                </div>
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="correct-answers">0</span>
+                        <span class="stat-label">Correct</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="accuracy">0%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="time-bonus">0</span>
+                        <span class="stat-label">Time Bonus</span>
+                    </div>
+                </div>
+                <p id="performance-message" class="performance-message"></p>
+                <div class="results-actions">
+                    <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                    <button id="view-leaderboard-btn" class="btn btn-secondary">View Leaderboard</button>
+                    <button id="share-btn" class="btn btn-tertiary">Share Score</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <h2>🏆 Leaderboard</h2>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+            <button id="back-to-menu-btn" class="btn btn-secondary">Back to Menu</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
